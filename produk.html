@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semua Produk - Toko Baju</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/product.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+<header class="header">
+<div class="logo"><a href="index.html">Toko Baju</a></div>
+<button class="cart-button" onclick="location.href='cart.html'">🛒 <span id="cartCount">0</span></button>
+</header>
+<main class="page">
+<h2>Semua Produk</h2>
+<div id="productContainer" class="product-grid"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/product.js"></script>
+<script src="js/cart.js"></script>
+<script>renderProducts(products);</script>
+</body>
+</html>

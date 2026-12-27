@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang - Toko Baju</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/product.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+<header class="header">
+<div class="logo"><a href="index.html">Toko Baju</a></div>
+<button class="cart-button" onclick="location.href='cart.html'">🛒 <span id="cartCount">0</span></button>
+</header>
+<main class="page">
+<h2>Keranjang</h2>
+<div id="productContainer"></div><div id="list" class="box"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/product.js"></script>
+<script src="js/cart.js"></script>
+<script>
+function tampil(){
+  const el = document.getElementById("list");
+  if(!cart.length){ el.innerHTML = 'Keranjang masih kosong. <a href="produk.html">Lihat produk</a>'; return; }
+  el.innerHTML = cart.map((i,n) => `<div class="row"><span>${i.name} x ${i.quantity}</span>
+    <span>${rupiah(i.price*i.quantity)} <button onclick="hapus(${n})">Hapus</button></span></div>`).join("")
+    + `<h3>Total: ${rupiah(cart.reduce((t,i)=>t+i.price*i.quantity,0))}</h3><a href="checkout.html">Lanjut ke Checkout</a>`;
+}
+function hapus(n){ cart.splice(n,1); saveCart(); updateCart(); tampil(); }
+tampil();
+</script>
+</body>
+</html>

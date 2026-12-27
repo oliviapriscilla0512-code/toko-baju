@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>
+Toko Baju - Marketplace
+</title>
+
+<link
+rel="stylesheet"
+href="css/style.css">
+
+<link
+rel="stylesheet"
+href="css/header.css">
+
+<link
+rel="stylesheet"
+href="css/product.css">
+
+<link
+rel="stylesheet"
+href="css/responsive.css">
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+<div class="logo">
+Toko Baju
+</div>
+
+<div class="search">
+
+<input
+id="searchInput"
+type="text"
+placeholder="Cari produk...">
+
+<button>
+🔍
+</button>
+
+</div>
+
+<button
+class="cart-button"
+onclick="openCart()">
+
+🛒
+<span id="cartCount">
+0
+</span>
+
+</button>
+
+<button onclick="window.location.href='login.html'">Login</button>
+
+
+</header>
+
+
+<main>
+
+
+<section class="hero">
+
+<div>
+
+<h1>
+TAMPIL STYLISH
+</h1>
+
+<h2>
+BERSAMA TOKO BAJU
+</h2>
+
+<p>
+Produk pilihan berkualitas untuk penampilan yang lebih keren setiap hari.
+</p>
+
+<button>
+Belanja Sekarang
+</button>
+
+</div>
+
+<img src="assets/Headerr.png"
+      class="hero-image">
+
+</section>
+<!-- ============ SECTION TAMBAHAN ============ -->
+  <!-- Section baru #1: Banner Promo -->
+  <section class="promo-banner">
+    <h2>DISKON 50%</h2>
+    <p>Berlaku sampai akhir bulan!</p>
+    <button>Klaim Sekarang</button>
+  </section>
+  
+  <section class="promo-banner">
+    <h2>🔥 FLASH SALE 50% 🔥</h2>
+
+    <p>Diskon spesial untuk semua produk!</p>
+
+    <h3 id="promoStatus">Memeriksa promo...</h3>
+
+    <h2 id="promoCountdown">00:00:00</h2>
+
+    <p id="promoWaktu">
+        12 November 2026 | 09.00 - 21.00 WIB
+    </p>
+
+    <button onclick="document.querySelector('.products').scrollIntoView({behavior:'smooth'})">
+        Belanja Sekarang
+    </button>
+</section>
+
+  <!-- Section baru #2: Testimoni -->
+  <section class="testimoni">
+    <h2>Apa Kata Pelanggan</h2>
+    <div class="testimoni-grid">
+      <div class="testi">⭐⭐⭐⭐⭐ Sangat puas!</div>
+      <div class="testi">⭐⭐⭐⭐⭐ Pengiriman cepat!</div>
+    </section>
+      
+      <!-- Section baru #3: Newsletter -->
+  <section class="newsletter">
+    <h2>Dapatkan Promo</h2>
+    <p>Masukkan email untuk info diskon.</p>
+    <form>
+      <input type="email" placeholder="email@contoh.com">
+      <button>Berlangganan</button>
+    </form>
+</section>
+
+<section class="categories">
+
+  <h2>Kategori</h2>
+  
+  <div class="category-list">
+
+<button
+onclick="filterCategory('Semua')">
+Semua
+</button>
+
+<button
+onclick="filterCategory('Nike')">
+Nike
+</button>
+
+<button
+onclick="filterCategory('Puma')">
+Puma
+</button>
+
+<button
+onclick="filterCategory('New Balance')">
+New Balance
+</button>
+
+<button
+onclick="filterCategory('Adidas')">
+Adidas
+</button>
+
+<button
+onclick="filterCategory('Uniqlo')">
+Uniqlo
+</button>
+
+</div>
+
+</section>
+
+
+<section class="products">
+
+<div class="section-title">
+
+<h2>
+Produk Terbaru
+</h2>
+
+</div>
+
+
+<div
+id="productContainer"
+class="product-grid">
+</div>
+
+</section>
+
+
+</main>
+
+
+<script src="js/data.js">
+</script>
+
+<script src="js/product.js">
+</script>
+
+<script src="js/cart.js">
+</script>
+
+<script src="js/app.js">
+</script>
+<script src="js/promo.js"></script>
+
+
+</body>
+
+</html>

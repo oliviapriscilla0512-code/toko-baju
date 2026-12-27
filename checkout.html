@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout Toko Baju</title>
+
+    <link rel="stylesheet"
+    href="css/style.css">
+
+</head>
+
+<body>
+
+<section class="checkout">
+
+    <h2>Alamat Pengiriman</h2>
+
+    <form id="checkoutForm">
+
+        <input
+        type="text"
+        id="nama"
+        placeholder="Nama Lengkap"
+        required>
+
+        <input
+        type="text"
+        id="telepon"
+        placeholder="Nomor Telepon"
+        required>
+
+        <textarea
+        id="alamat"
+        placeholder="Alamat Lengkap"
+        required></textarea>
+
+        <select id="pembayaran" required>
+
+            <option value="">
+                Pilih Pembayaran
+            </option>
+
+            <option value="Transfer Bank">
+                Transfer Bank
+            </option>
+
+            <option value="E-Wallet">
+                E-Wallet
+            </option>
+
+            <option value="COD">
+                COD
+            </option>
+
+        </select>
+
+        <h3>Ringkasan Pesanan</h3>
+
+        <div id="checkoutItems"></div>
+
+        <h3 id="totalHarga">
+            Total: Rp0
+        </h3>
+
+        <button type="submit">
+            Buat Pesanan
+        </button>
+
+    </form>
+
+</section>
+
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

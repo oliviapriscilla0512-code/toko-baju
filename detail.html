@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Produk - Toko Baju</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/product.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+<header class="header">
+<div class="logo"><a href="index.html">Toko Baju</a></div>
+<button class="cart-button" onclick="location.href='cart.html'">🛒 <span id="cartCount">0</span></button>
+</header>
+<main class="page">
+<h2>Detail Produk</h2>
+<div id="productContainer"></div><div id="detail" class="box"></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/product.js"></script>
+<script src="js/cart.js"></script>
+<script>
+const p = products.find(x => String(x.id) === new URLSearchParams(location.search).get("id"));
+document.getElementById("detail").innerHTML = p ? `<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3><p>${p.category} | ⭐ ${p.rating} | Terjual ${p.sold}</p>
+<p class="old-price">${rupiah(p.oldPrice)}</p><p class="price">${rupiah(p.price)}</p>
+<button class="add-cart" onclick="addToCart(${p.id})">+ Keranjang</button>` : "Produk tidak ditemukan.";
+</script>
+</body>
+</html>
